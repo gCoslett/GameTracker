@@ -1,0 +1,11 @@
+fastapi
+uvicor
+psycopg[binary]
+
+
+
+
+
+
+
+

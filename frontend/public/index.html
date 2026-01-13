@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Tracker - Add Session</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #1a1a1a;
+            color: #FEFCAD;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        
+        h1, h3 {
+            color: #C30030;
+            font-weight: bold;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #FFAFF7;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            background-color: #2E2E2E;
+            border: 1px solid #520817;
+            color: #FEFCAD;
+            font-family: 'Courier New', monospace;
+            border-radius: 4px;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #FFAFF7;
+            box-shadow: 0 0 5px rgba(255, 175, 247, 0.3);
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: #437A4C;
+            opacity: 0.7;
+        }
+        
+        button {
+            background-color: #C30030;
+            color: #FEFCAD;
+            padding: 12px 24px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-right: 10px;
+            transition: background-color 0.2s;
+        }
+        
+        button:hover {
+            background-color: #520817;
+        }
+        
+        button[type="button"] {
+            background-color: #437A4C;
+        }
+        
+        button[type="button"]:hover {
+            background-color: #2E2E2E;
+            border: 1px solid #437A4C;
+        }
+        
+        .player-entry {
+            border: 1px solid #520817;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background-color: #2E2E2E;
+        }
+        
+        .player-entry label {
+            margin-top: 10px;
+        }
+        
+        .player-entry label:first-child {
+            margin-top: 0;
+        }
+        
+        #message {
+            margin-top: 20px;
+            padding: 15px;
+            display: none;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .success {
+            background-color: #437A4C;
+            border: 1px solid #FEFCAD;
+            color: #FEFCAD;
+        }
+        
+        .error {
+            background-color: #C30030;
+            border: 1px solid #FFAFF7;
+            color: #FEFCAD;
+        }
+        
+        /* Number inputs styling */
+        input[type="number"] {
+            color: #C27FFF;
+        }
+        
+        /* Optional fields hint */
+        .optional-hint {
+            color: #437A4C;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+        
+        #latestResult {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #2E2E2E;
+            border: 1px solid #520817;
+            border-radius: 6px;
+        }
+
+        #latestResult h3 {
+            margin-top: 0;
+            color: #C30030;
+        }
+        
+        .result-info {
+            color: #FFAFF7;
+            font-size: 0.9em;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <h1>⚔️ Add Game Session</h1>
+    
+    <form id="sessionForm">
+        <div class="form-group">
+            <label for="game_id">Game:</label>
+            <select id="game_id" required>
+                <option value="1">League of Legends</option>
+                <option value="2">Oldle</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="game_type_id">Game Type: <span class="optional-hint">(optional)</span></label>
+            <select id="game_type_id">
+                <option value="">-- Select Game Type --</option>
+                <option value="1">ARAM</option>
+                <option value="2">NORMALS</option>
+                <option value="3">FLEX</option>
+                <option value="4">ARURF</option>
+                <option value="5">URF</option>
+                <option value="6">NEXUS BLITZ</option>
+                <option value="7">ULTIMATE SPELLBOOK</option>
+                <option value="8">RANKED DUO</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="played_on">Date Played:</label>
+            <input type="date" id="played_on" required>
+        </div>
+
+        <div class="form-group">
+            <label for="result">Result: <span class="optional-hint">(optional)</span></label>
+            <select id="result">
+                <option value="">-- Optional --</option>
+                <option value="win">Win</option>
+                <option value="loss">Loss</option>
+                <option value="remake">Remake</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes: <span class="optional-hint">(optional)</span></label>
+            <textarea id="notes" rows="3" placeholder="Add any notes about this game..."></textarea>
+        </div>
+
+        <h3>👥 Players</h3>
+        <div id="playersContainer">
+            <div class="player-entry">
+                <label>Player:</label>
+                <select class="player_id" required>
+                    <option value="1">Garrett</option>
+                    <option value="2">John</option>
+                    <option value="3">Moon</option>
+                    <option value="4">Vincent</option>
+                    <option value="5">Shan</option>
+                    <option value="6">Luther</option>
+                    <option value="7">Cartoon</option>
+                    <option value="8">Moteeb</option>
+                    <option value="9">Ming</option>
+                </select>
+                
+                <label>Team: <span class="optional-hint">(optional)</span></label>
+                <input type="text" class="team" placeholder="e.g., blue, red">
+                
+                <label>Score: <span class="optional-hint">(optional)</span></label>
+                <input type="number" step="0.1" class="score" placeholder="KDA or other score">
+            </div>
+        </div>
+
+        <button type="button" onclick="addPlayer()">+ Add Another Player</button>
+        <br><br>
+        <button type="submit">📝 Submit Session</button>
+    </form>
+
+    <div id="message"></div>
+
+    <div id="latestResult">
+        <h3>📊 Latest Result Entry</h3>
+        <div id="latestResultContent" class="result-info">
+            Loading...
+        </div>
+    </div>
+
+
+    <script>
+        // Set today's date as default
+        document.getElementById('played_on').valueAsDate = new Date();
+
+        function addPlayer() {
+            const container = document.getElementById('playersContainer');
+            const playerEntry = document.querySelector('.player-entry').cloneNode(true);
+            // Clear the cloned values
+            playerEntry.querySelector('.team').value = '';
+            playerEntry.querySelector('.score').value = '';
+            container.appendChild(playerEntry);
+        }
+
+        document.getElementById('sessionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const messageDiv = document.getElementById('message');
+            messageDiv.style.display = 'none';
+
+            // Collect form data
+            const formData = {
+                game_id: parseInt(document.getElementById('game_id').value),
+                game_type_id: document.getElementById('game_type_id').value ? 
+                    parseInt(document.getElementById('game_type_id').value) : null,
+                played_on: document.getElementById('played_on').value,
+                result: document.getElementById('result').value || null,
+                notes: document.getElementById('notes').value || null,
+                players: []
+            };
+
+            // Collect all players
+            const playerEntries = document.querySelectorAll('.player-entry');
+            playerEntries.forEach(entry => {
+                const player = {
+                    player_id: parseInt(entry.querySelector('.player_id').value),
+                    team: entry.querySelector('.team').value || null,
+                    score: entry.querySelector('.score').value ? 
+                        parseFloat(entry.querySelector('.score').value) : null
+                };
+                formData.players.push(player);
+            });
+
+            try {
+                const response = await fetch('http://localhost:8000/sessions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    messageDiv.className = 'success';
+                    messageDiv.textContent = `✅ Success! Session ${data.session_id} created with ${data.players_added} players.`;
+                    messageDiv.style.display = 'block';
+                    document.getElementById('sessionForm').reset();
+                    document.getElementById('played_on').valueAsDate = new Date();
+                    const container = document.getElementById('playersContainer');
+                    while (container.children.length > 1) {
+                        container.removeChild(container.lastChild);
+                    }
+
+                    loadLatestResult();
+
+                } else {
+                    messageDiv.className = 'error';
+                    messageDiv.textContent = `❌ Error: ${data.detail}`;
+                    messageDiv.style.display = 'block';
+                }
+            } catch (error) {
+                messageDiv.className = 'error';
+                messageDiv.textContent = `❌ Error: ${error.message}`;
+                messageDiv.style.display = 'block';
+            }            
+        });
+
+        async function loadLatestResult() {
+            try {
+                const response = await fetch('http://localhost:8000/results/latest');
+                const result = await response.json();
+        
+                const container = document.getElementById('latestResultContent');
+        
+                if (!result || !result.result_id) {
+                    container.textContent = 'No results yet';
+                    return;
+                }
+        
+                container.innerHTML = `
+                    Result ID: ${result.result_id} | 
+                    Session: ${result.session_id} | 
+                    Player: ${result.player_id} | 
+                    Score: ${result.score || 'N/A'} | 
+                    Team: ${result.team || 'N/A'}
+                `;
+            } catch (error) {
+                document.getElementById('latestResultContent').textContent = 'Error loading';
+            }
+        }
+                loadLatestResult();
+
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

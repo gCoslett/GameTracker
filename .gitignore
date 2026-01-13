@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+backend/venv/
+backend/source/
+
+# Database
+*.db
+*.sqlite
+*.sql.backup
+
+# Environment variables
+.env
+.env.local
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+.DS_Store?
+._*
+
+# Logs
+*.log
+logs/
+
+# Node (for frontend)
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# PostgreSQL dumps (keep schema, ignore data dumps)
+*dump*.sql
+tableDump.sql
+
+
+
+
+
+
+
+
+
+
+
+
+
+
