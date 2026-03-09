@@ -14,8 +14,10 @@ list_sessions, get_session, list_results_for_session, count_sessions, stack_winr
 list_stack_games, create_session_with_results, refresh_team_roster_mv, get_conn)
 from enum import Enum
 
+#Import Riot API routes
+from riot_routes import router as riot_router
 
-app = FastAPI()
+app = FastAPI(title="Game Tracker API", version="1.0.0")
 
 app.add_middleware(
         CORSMiddleware,
@@ -25,7 +27,8 @@ app.add_middleware(
         allow_headers=["*"],
     )
 
-
+#Include Riot API routes
+app.include_router(riot_router)
 
 DSN = os.getenv(
         "DB_DSN",
@@ -125,7 +128,16 @@ class CreateSessionResponse(BaseModel):
 
 @app.get("/")
 def read_root():
-    return {"message": "Game Tracker API is running"}
+    return {
+        "message": "Game Tracker API is running",
+        "version": "1.0.0",
+        "endpoints": {
+            "sessions": "/sessions",
+            "metrics": "/metrics/stack-winrate",
+            "riot_api": "/riot/health",
+            "docs": "/docs"
+        }
+    }
 
 
 #returns a filterable paginated(periodical) list of sessions T
@@ -277,6 +289,12 @@ def get_latest_result():
             )
             result = cur.fetchone()
             return result if result else {}
+
+
+
+
+
+
 
 
 
